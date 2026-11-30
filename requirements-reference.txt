@@ -1,0 +1,5 @@
+# Recorded Windows environment (Python 3.14.0, AMD64).
+numpy==2.4.4
+scipy==1.17.1
+matplotlib==3.10.8
+ezdxf==1.4.3
