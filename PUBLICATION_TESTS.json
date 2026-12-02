@@ -11,5 +11,11 @@
   "repaired_branch_regression_tests": "PASS",
   "windows_gui_tested_here": false,
   "windows_bat_tested_here": false,
-  "new_full_simulation_performed": false
+  "new_full_simulation_performed": false,
+  "focused_revision_full_offline_analysis": "PASS",
+  "cyclic_reference_json_byte_exact": true,
+  "reference_comparison_matching_fields": 1376,
+  "reference_comparison_total_fields": 1376,
+  "reference_summary_and_heldout_byte_exact": true,
+  "analysis_wrapper_report_generated": true
 }

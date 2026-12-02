@@ -41,3 +41,10 @@ Exact-context positive coverage: 13.73%. Strongest single core coverage: 92.41%.
 Observed greedy chain first-link candidate precision: 15.69%; prevalence baseline: 16.82%.
 
 These metrics support structural reuse, compactness of the core representation, observed temporal order flexibility and composition. The high shifted coverage and increasing false-positive rate do not support improved discrimination, causal learning or predictive superiority. No independent replication is claimed.
+
+
+## Recurrent paths (focused manuscript revision)
+
+See `run_01/cycles/cyclic_development.csv` and `cycle_sensitivity.csv` for the full automatically derived tables. In the 214-anchor logged-buffer analysis, first-start cyclic coverage increases from 8/214 (3.74%) at 10 s to 123/214 (57.48%) at 84 min; any-start coverage increases from 55/214 to 214/214. Conditional first-start coverage increases from 8/55 to 123/202. The first cycle in the repeated-support projection appears at step 58. The first 84-min realized example is 16 -> 33 -> 44 -> 29 -> 16, spanning 17 steps; exact support and member timestamps are included in `cycle_example.json`.
+
+In the separate paired reconstructed-buffer analysis at 84 min, the mean original first-start coverage is 57.67%, versus 64.65% for shifted streams. Cyclic coverage is therefore a structural measure, not evidence that cross-source dependencies are increasingly specific. The five comparisons share a single observation history and are not independent simulations. Use the actual reference CSV/JSON for exact values, not rounded prose.

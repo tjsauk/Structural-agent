@@ -1,0 +1,38 @@
+{
+  "storage": {
+    "steps": 600,
+    "context_count": 1192,
+    "canonical_state_and_trajectory_sha256": "4752290e41fb699512aac65e20b4171de952d7655dac4c8f4659190af5a6628e",
+    "pass": true
+  },
+  "evaluation": {
+    "core_rows": 1085,
+    "summary_rows": 35,
+    "pass": true
+  },
+  "smoke_test": {
+    "status": {
+      "status": "complete",
+      "steps_completed": 3600,
+      "total_steps": 3600,
+      "simulated_hours": 0.03333333333333333,
+      "wall_seconds": 44.285102067000025,
+      "error": null
+    },
+    "common_checkpoints": 5,
+    "forward_windows": 2,
+    "overlap_capture_tested": true,
+    "output_zip_created": true
+  },
+  "offline_reanalysis": {
+    "both_csv_files_byte_identical": true
+  },
+  "original_source_hashes_match": {
+    "experiment.py": true,
+    "simulation.py": true,
+    "memory_functions.py": true,
+    "Long_term_memory_functionsv9.py": true,
+    "koti pohjakuva.dxf": true
+  },
+  "limitations": "Full 24-hour simulation and Windows launcher not tested. No resume of live memory after shutdown. Smoke test used shorter windows."
+}

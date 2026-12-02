@@ -3,9 +3,9 @@ setlocal
 cd /d "%~dp0"
 call setup_python.bat
 if errorlevel 1 goto failed
-%PYTHON_CMD% analyze.py %*
+%PYTHON_CMD% analyze_paper.py %*
 if errorlevel 1 goto failed
-echo Analysis finished. See paper_analysis in the experiment directory.
+echo Analysis finished. See paper_analysis/index.html in the experiment directory.
 pause
 exit /b 0
 :failed

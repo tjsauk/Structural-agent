@@ -26,6 +26,20 @@ def main():
     for key in sorted(set(x)|set(y)):
         a=x.get(key,{}); b=y.get(key,{})
         for k in sorted((set(a)|set(b))-{'mode','checkpoint_steps'}): compare('/'.join(key),k,val(a,k),val(b,k))
+    # Compare every numeric/structural field of the cycle analysis, including
+    # checkpoint counts, example IDs/timestamps and paired shift offsets.
+    def walk(group, key, a, b):
+        if isinstance(a,dict) and isinstance(b,dict):
+            for k in sorted(set(a)|set(b)): walk(group,f'{key}/{k}',a.get(k),b.get(k))
+        elif isinstance(a,list) and isinstance(b,list):
+            compare(group,key+'/length',len(a),len(b))
+            for i,(x,y) in enumerate(zip(a,b)): walk(group,f'{key}/{i}',x,y)
+        else: compare(group,key,a,b)
+    for name in ('cycles.json','cycle_sensitivity.json','cycle_example.json'):
+        rp=reference/'cycles'/name; apath=actual/'cycles'/name
+        if rp.is_file() and apath.is_file():
+            walk('cycles',name,json.loads(rp.read_text(encoding='utf8')),json.loads(apath.read_text(encoding='utf8')))
+        elif rp.is_file(): compare('cycles',name+'/present',True,False)
     with output.open('w',newline='',encoding='utf8') as f:
         w=csv.DictWriter(f,fieldnames=list(result[0])); w.writeheader(); w.writerows(result)
     print(f'{sum(r["match"] for r in result)}/{len(result)} numeric or exact comparisons match. Report: {output}')

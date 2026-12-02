@@ -11,7 +11,7 @@ if not defined PYTHON_CMD (
     echo ERROR: Install Python 3.10 or newer from python.org and enable Add Python to PATH.
     exit /b 1
 )
-%PYTHON_CMD% -c "import numpy, scipy, matplotlib, ezdxf" >nul 2>nul
+%PYTHON_CMD% -c "import numpy, scipy, matplotlib, ezdxf, networkx" >nul 2>nul
 if errorlevel 1 (
     echo Installing required Python packages into the installed Python environment...
     %PYTHON_CMD% -m pip install -r requirements.txt
